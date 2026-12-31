@@ -1,0 +1,24 @@
+{
+  "name": "breeze-browser",
+  "version": "1.0.0",
+  "description": "Breeze desktop browser by HGSpace-Studio 哈格蟹工作室",
+  "main": "src/main.js",
+  "author": "HGSpace-Studio 哈格蟹工作室",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "build": {
+    "appId": "studio.hgspace.breeze",
+    "productName": "Breeze",
+    "copyright": "Copyright © HGSpace-Studio 哈格蟹工作室",
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "assets/**/*", "kernel/**/*", "package.json"],
+    "linux": { "target": ["AppImage", "deb"], "category": "Network;WebBrowser" },
+    "win": { "target": ["nsis", "portable"] },
+    "mac": { "target": ["dmg", "zip"], "category": "public.app-category.utilities" }
+  },
+  "devDependencies": { "electron": "^43.6.0", "electron-builder": "^26.0.12" }
+}
